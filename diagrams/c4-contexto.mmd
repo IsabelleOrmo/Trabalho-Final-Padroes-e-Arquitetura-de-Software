@@ -1,0 +1,8 @@
+C4Context
+  title Nível 1 (contexto) do SalaCerta
+  Person(usuario, "Usuário", "Professor, aluno ou visitante que reserva e cancela salas")
+  System(sala, "SalaCerta", "Reserva salas, mantém fila de espera e cobra multa de cancelamento")
+  System_Ext(logs, "Saída padrão", "Recebe os logs JSON de requisições e eventos")
+  Rel(usuario, sala, "Reserva, cancela e desfaz", "chamada (HTTP/JSON)")
+  Rel(sala, logs, "Escreve logs", "fluxo (JSON)")
+  UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

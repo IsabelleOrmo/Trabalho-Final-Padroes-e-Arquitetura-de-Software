@@ -1,0 +1,10 @@
+C4Container
+  title Nível 2 (contêineres) do SalaCerta
+  Person(usuario, "Usuário", "Professor, aluno ou visitante")
+  System_Ext(logs, "Saída padrão", "Recebe os logs JSON")
+  System_Boundary(sala, "SalaCerta") {
+    Container(app, "Aplicação SalaCerta", "Python 3.12, FastAPI, uvicorn", "Único processo: API, regras de reserva, fila de espera, eventos e estado em memória")
+  }
+  Rel(usuario, app, "Reserva, cancela e desfaz", "chamada (HTTP/JSON)")
+  Rel(app, logs, "Escreve logs", "fluxo (JSON)")
+  UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

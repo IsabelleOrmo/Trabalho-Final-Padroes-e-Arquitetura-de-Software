@@ -1,0 +1,26 @@
+flowchart TB
+  cliente["Usuário (cliente HTTP)"]
+  subgraph alvo["Aplicação SalaCerta (unidade de implantação)"]
+    api["API HTTP<br/>traduz requisição e erro de domínio"]
+    cmd["Comandos e histórico<br/>executa e desfaz ações"]
+    rs["ReservaService<br/>reserva ou enfileira"]
+    cs["CancelamentoService<br/>cancela, calcula multa, libera vaga"]
+    pf["PromotorDaFila<br/>confirma quem espera"]
+    dom["Domínio<br/>reserva, estados, período, políticas"]
+    bus["BarramentoDeEventos<br/>entrega eventos em processo"]
+    reg["RegistradorDeEventos<br/>escreve cada evento como log"]
+    repo[("Repositórios em memória<br/>reservas, salas, usuários")]
+  end
+  saida["Saída padrão"]
+  cliente -->|"chamada (HTTP)"| api
+  api -->|"chamada"| cmd
+  cmd -->|"chamada"| rs
+  cmd -->|"chamada"| cs
+  rs & cs & pf -->|"chamada"| dom
+  rs & cs & pf -->|"acesso a dado"| repo
+  rs & cs -->|"evento"| bus
+  bus -->|"evento: VagaLiberada"| pf
+  pf -->|"evento: ReservaConfirmada"| bus
+  bus -->|"evento"| reg
+  reg -->|"fluxo (JSON)"| saida
+  style alvo fill:#ffffff,stroke:#444444,stroke-dasharray: 6 4
