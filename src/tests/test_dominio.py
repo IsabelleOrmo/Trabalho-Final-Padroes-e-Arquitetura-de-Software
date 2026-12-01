@@ -2,15 +2,15 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import pytest
+
+from reservas.domain.errors import PeriodoInvalidoError, TransicaoInvalidaError
+from reservas.domain.models import Perfil
+from reservas.domain.periodo import Periodo
 from reservas.domain.politicas import (
     CancelamentoComAntecedencia,
     CancelamentoGratuito,
     PrioridadePorPerfil,
 )
-
-from reservas.domain.errors import PeriodoInvalidoError, TransicaoInvalidaError
-from reservas.domain.models import Perfil
-from reservas.domain.periodo import Periodo
 from reservas.domain.reserva import Reserva
 
 BASE = datetime(2026, 12, 1, 10, tzinfo=UTC)
