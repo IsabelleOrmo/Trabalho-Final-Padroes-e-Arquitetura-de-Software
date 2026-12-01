@@ -16,6 +16,7 @@ max-args = 5
 [tool.ruff.format]
 quote-style = "double"
 
+
 [tool.pytest.ini_options]
+testpaths = ["src/tests"]
 pythonpath = ["src"]
-testpaths = ["tests"]
