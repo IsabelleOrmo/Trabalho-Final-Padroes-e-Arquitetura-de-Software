@@ -24,8 +24,10 @@ A classe Reserva funciona como o contexto do padrão:
 def confirmar(self) -> None:
     self.estado.confirmar(self)
 
+
 def cancelar(self) -> None:
     self.estado.cancelar(self)
+
 
 def definir_estado(self, novo: EstadoReserva) -> None:
     self.estado = novo
@@ -54,6 +56,7 @@ A classe EstadoReserva define o comportamento padrão para transições inválid
 ```python
 def confirmar(self, reserva: Reserva) -> None:
     raise TransicaoInvalidaError(self._mensagem("confirmar"))
+
 
 def cancelar(self, reserva: Reserva) -> None:
     raise TransicaoInvalidaError(self._mensagem("cancelar"))
