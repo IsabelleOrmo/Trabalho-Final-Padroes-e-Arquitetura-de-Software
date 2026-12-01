@@ -3,9 +3,8 @@ import threading
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 
-from reservas.domain.reserva import Reserva
-
 from reservas.domain.models import Sala, Usuario
+from reservas.domain.reserva import Reserva
 
 
 class RepositorioSalasMemoria:

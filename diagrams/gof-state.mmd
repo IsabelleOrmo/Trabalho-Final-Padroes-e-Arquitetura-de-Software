@@ -1,0 +1,34 @@
+classDiagram
+    class Reserva {
+        +int id
+        +int sala_id
+        +int usuario_id
+        +EstadoReserva estado
+        +confirmar()
+        +cancelar()
+        +definir_estado(novo)
+    }
+
+    class EstadoReserva {
+        +str nome
+        +bool ocupa_sala
+        +bool aguarda_vaga
+        +confirmar(reserva)
+        +cancelar(reserva)
+    }
+
+    class EmEspera {
+        +confirmar(reserva)
+        +cancelar(reserva)
+    }
+
+    class Confirmada {
+        +cancelar(reserva)
+    }
+
+    class Cancelada
+
+    Reserva --> EstadoReserva : delega transicoes
+    EstadoReserva <|-- EmEspera
+    EstadoReserva <|-- Confirmada
+    EstadoReserva <|-- Cancelada
