@@ -1,0 +1,29 @@
+classDiagram
+    class PoliticaCancelamento {
+        <<interface>>
+        +multa(reserva, agora) Decimal
+    }
+
+    class CancelamentoGratuito {
+        +multa(reserva, agora) Decimal
+    }
+
+    class CancelamentoComAntecedencia {
+        -timedelta _antecedencia
+        -Decimal _valor
+        +multa(reserva, agora) Decimal
+    }
+
+    class PoliticaPrioridade {
+        <<interface>>
+        +nivel(perfil) int
+    }
+
+    class PrioridadePorPerfil {
+        -_NIVEIS
+        +nivel(perfil) int
+    }
+
+    PoliticaCancelamento <|.. CancelamentoGratuito
+    PoliticaCancelamento <|.. CancelamentoComAntecedencia
+    PoliticaPrioridade <|.. PrioridadePorPerfil

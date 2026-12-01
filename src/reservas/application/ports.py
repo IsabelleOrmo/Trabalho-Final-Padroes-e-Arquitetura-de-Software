@@ -2,10 +2,9 @@ from contextlib import AbstractContextManager
 from datetime import datetime
 from typing import Protocol
 
-from reservas.domain.reserva import Reserva
-
 from reservas.domain.eventos import Evento
 from reservas.domain.models import Sala, Usuario
+from reservas.domain.reserva import Reserva
 
 
 class RepositorioSalas(Protocol):

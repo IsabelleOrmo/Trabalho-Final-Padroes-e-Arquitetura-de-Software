@@ -7,9 +7,8 @@ from reservas.application.cancelamento_service import (
     ResultadoCancelamento,
 )
 from reservas.application.reserva_service import ReservaService, SolicitacaoDeReserva
-from reservas.domain.reserva import Reserva
-
 from reservas.domain.errors import ComandoNaoExecutadoError, HistoricoVazioError
+from reservas.domain.reserva import Reserva
 
 
 class Comando(Protocol):

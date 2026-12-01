@@ -1,7 +1,5 @@
 from dataclasses import dataclass
 
-from reservas.domain.reserva import Reserva
-
 from reservas.application.ports import (
     PublicadorDeEventos,
     RepositorioReservas,
@@ -13,6 +11,7 @@ from reservas.domain.errors import SalaNaoEncontradaError, UsuarioNaoEncontradoE
 from reservas.domain.eventos import Evento, ReservaConfirmada, ReservaEmEspera
 from reservas.domain.models import Usuario
 from reservas.domain.periodo import Periodo
+from reservas.domain.reserva import Reserva
 
 
 @dataclass(frozen=True)

@@ -1,8 +1,7 @@
 from collections.abc import Iterable
 
-from reservas.domain.reserva import Reserva
-
 from reservas.domain.periodo import Periodo
+from reservas.domain.reserva import Reserva
 
 
 def periodo_livre(confirmadas: Iterable[Reserva], periodo: Periodo) -> bool:
